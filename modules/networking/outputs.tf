@@ -19,6 +19,7 @@ output "security_group_ids" {
     default             = aws_security_group.default.id
     allow_https_inbound = aws_security_group.allow_https_inbound.id
     allow_ssh_admin     = aws_security_group.allow_ssh_admin.id
-    allow_http_alb      = aws_security_group.allow_http_alb.id
+    alb                 = aws_security_group.alb.id
+    app                 = aws_security_group.app.id
   }
 }

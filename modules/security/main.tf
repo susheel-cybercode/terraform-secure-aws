@@ -130,6 +130,30 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "private" {
   }
 }
 
+resource "aws_s3_bucket_policy" "enforce_tls" {
+  bucket = aws_s3_bucket.private.id
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Sid       = "EnforceTLS"
+        Effect    = "Deny"
+        Principal = "*"
+        Action    = "s3:*"
+        Resource = [
+          aws_s3_bucket.private.arn,
+          "${aws_s3_bucket.private.arn}/*",
+        ]
+        Condition = {
+          Bool = {
+            "aws:SecureTransport" = "false"
+          }
+        }
+      },
+    ]
+  })
+}
+
 resource "aws_s3_bucket_lifecycle_configuration" "private" {
   bucket = aws_s3_bucket.private.id
 
